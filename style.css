@@ -1,0 +1,275 @@
+/* Nav background image and layout 
+nav {
+    min-height: 100vh;
+    width: 100%;
+    background-image: linear-gradient(rgba(4, 9, 30, 0.7), rgba(4, 9, 30, 0.7)), url(./school_imgs/banner.png);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 5;
+  }*/
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  nav {
+    height: 64px;
+    z-index: 1001;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  /* Fix sidebar on large screens */
+  @media screen and (min-width: 993px) {
+    .sidenav.sidenav-fixed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        z-index: 1000;
+        background-color: #ece9e9;
+        border-right: 1px solid #bebebe;
+        overflow-y: auto; /* Sidebar scrolls */
+        padding-top: 64px; /* So content starts under navbar */
+    }
+
+    .custom-main-content {
+        margin-left: 250px;
+        margin-top: 64px;
+        padding: 20px;
+        overflow: hidden; 
+    }
+  }
+
+  /* Fix layout for small screens */
+  @media screen and (max-width: 992px) {
+    .custom-main-content {
+      margin-left: 0;
+      margin-top: 64px;
+      padding: 20px;
+    }
+
+    .sidenav.sidenav-fixed {
+      display: none;
+    }
+
+    .sidenav#mobile-nav {
+      margin-top: 64px;
+      z-index: 1002;
+    }
+  }
+
+  @media screen and (min-width: 993px) {
+  
+    .sidenav-fixed.custom-sidebar li a {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      color: #000;
+      font-weight: 400;
+    }
+
+    .sidenav-fixed.custom-sidebar li a i {
+      margin-right: 8px;  
+      color: #1565c0;
+    }
+  }
+  
+
+  /* On small screens, push content down from fixed navbar */
+  @media screen and (max-width: 992px) {
+    main {
+      margin-top: 64px;
+      margin-left: 0 !important;
+    }
+      
+  }
+  @media screen and (max-width: 992px) {
+.sidenav#mobile-nav {
+  margin-top: 64px !important; /* Push below fixed navbar */
+  z-index: 1002; /* Above the navbar */
+}
+}
+
+  .table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .btn-group a {
+    font-size: 0.8rem;
+  }
+
+  .table img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 992px) {
+    .sidebar {
+      display: none;
+    }
+    main {
+      margin-left: 0;
+    }
+  }
+ 
+  
+  /* Table styling */
+  th {
+    text-align: center;
+  }
+  table.hi th, table.hi td {
+    border: 5px rgb(0, 0, 0);
+    color: rgb(10, 10, 10);
+  }
+  
+  table.highlight {
+    border-collapse: collapse;
+  }
+  
+  table.highlight tr {
+    border-bottom: 1px solid rgb(13, 13, 13);
+  }
+  
+  table.highlight th,
+  table.highlight td {
+    border: none;
+    color: rgb(4, 4, 4);
+  }
+  
+  /* Card styling */
+  .card {
+    background-color: rgb(247, 242, 242);
+    border-radius: 15px;
+    color: rgb(0, 0, 0);
+    transition: transform 0.3s ease;
+  }
+  
+ 
+  
+  .card.no-hover {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Modal button styling */
+  .modal_btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    color: #000000;
+  }
+  
+  .modal_btn > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+  }
+  
+  
+  /* Teacher details text */
+  .teacher-details p {
+    font-size: 16px;
+    margin: 10px 0;
+  }
+  
+  /* Brand logo styles */
+  .brand-logo {
+    font-size: 1.3rem !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .brand-logo i {
+    font-size: 20px;
+  }
+  
+  /* Navigation links styles */
+  nav ul li a {
+    font-size: 13.5px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+  }
+  
+  nav ul li a i {
+    font-size: 16px;
+    margin-right: 4px;
+  }
+  
+  /* Left navigation links spacing */
+  .left-links {
+    margin-left: 120px;
+    display: flex;
+    gap: 8px;
+  }
+  
+  /* Right navigation links spacing */
+  .right-links {
+    display: flex;
+   
+  }
+  
+  /* Sidenav styling */
+  .sidenav li > a {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+  }
+  
+  .sidenav li > a i {
+    margin-right: 12px;
+  }
+  
+  @media screen and (max-width: 600px) {
+    .sidenav {
+      width: 200px !important;       /* Make it narrower */
+    }
+  
+    .sidenav li > a {
+      font-size: 13px !important;    /* Smaller text */
+   
+        }
+  
+    .sidenav li > a i {
+      font-size: 16px !important;    /* Slightly smaller icons */
+      margin-right: 0px !important;
+    }
+  }
+  @media screen and (max-width: 600px) {
+    .sidenav#mobile-nav {
+      width: 200px !important;
+    }
+  }
+    
+  /* Responsive styles for larger screens */
+  @media screen and (min-width: 601px) {
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+  
+    .left-links {
+      margin-left: 120px; /* Tighter margin between brand logo and nav links */
+      display: flex;
+      gap: 8px;
+    }
+  
+    .right-links {
+      display: flex;
+      
+    }
+  }
+
